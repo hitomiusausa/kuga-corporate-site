@@ -12,6 +12,7 @@
 ## 自社アプリ・Webサービス
 
 - [うちカレ](https://site.uchikare.jp/): 家族で使える共有カレンダー（英語名 Our Wall）。家族のうち一人がカレンダーを作り、招待リンクやQRコードで家族を招待して、みんなで同じ一枚を使います。印刷して冷蔵庫に貼ることもできます。無料・広告なし。iPhoneアプリ（App Store・日本）とブラウザー版（https://uchikare.jp/）があります。
+- [Kiri - Mind & Energy Note](https://kugainc.com/kiri): 気分と出来事を書きとめて、霧の谷に住む妖精Kiriと静かに振り返る日記アプリ。記録は利用者の端末内に保存し、運営のサーバーには日記を保存しません。iPhoneアプリはApp Storeで近日公開、ブラウザー版（https://kiri.kugainc.com/）は無料のお試し。Kiriとの会話「Kiriと話す」はiPhoneアプリ内の月額購読です。
 - [Kanji My Name](https://kanji.kugainc.com/): 海外の方の名前を意味のある当て字漢字に変換し、書道風のアートに仕上げる英語のWebサービス。処理はブラウザ内で完結します。
 - [Dance Count](https://count.dancemap.jp/): 社交ダンスのカウント（1・2・3／スロー・クイック）を声で鳴らす練習アプリ。無料・登録なし。先生が自分の声を録音して、生徒に配れます。
 - [無料ブラウザツール](https://kugainc.com/tools): 画像の軽量化「ふんわりうさぎ」、顔の自動マスキング「MASK ON」など。処理はすべてブラウザ内で完結し、画像はサーバーに送信されません。

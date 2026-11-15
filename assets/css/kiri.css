@@ -1,0 +1,216 @@
+/* ============================================================
+   Kiri special page (kiri.html / en/kiri.html)
+   色は Kiri アプリの D-13 / D-32 トークン（src/app/globals.css）を写したもの。
+   書体・余白・ナビ・フッターはくうが株式会社サイトの style.css に従う。
+   ============================================================ */
+.kiri-page{
+  --k-night:#171522;
+  --k-plum:#28233a;
+  --k-text:#f8f4ef;
+  --k-fog:#e6def0;
+  --k-lilac:#c7b8dc;
+  --k-lilac-ink:#d6cbe7;
+  --k-gold:#e8c98e;
+  --k-line:rgba(230,222,240,.14);
+  --k-line-strong:rgba(230,222,240,.24);
+  --k-glass:rgba(40,35,58,.42);
+  --k-voice:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+}
+.kiri-world{background:var(--k-night);color:var(--k-text);position:relative;overflow:hidden;isolation:isolate}
+.kiri-world ::selection{background:var(--k-gold);color:var(--k-night)}
+.kiri-world a:focus-visible{outline:2px solid var(--k-gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- hero ---------- */
+.k-hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding:24vh 6vw 14vh;overflow:hidden;
+}
+.k-hero .k-bg{position:absolute;inset:0;z-index:-3}
+.k-hero .k-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
+.k-hero::before{ /* 文字を読むための夜の帳 */
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(180deg,rgba(23,21,34,.78) 0%,rgba(23,21,34,.35) 38%,rgba(23,21,34,0) 62%,rgba(23,21,34,.55) 88%,var(--k-night) 100%),
+    linear-gradient(90deg,rgba(23,21,34,.55) 0%,rgba(23,21,34,0) 55%);
+}
+.k-fog{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(40px);opacity:.5}
+.k-fog.f1{width:70vw;height:30vh;left:-10vw;bottom:8vh;background:radial-gradient(ellipse,rgba(230,222,240,.22),transparent 70%);animation:kDrift 28s ease-in-out infinite alternate}
+.k-fog.f2{width:60vw;height:26vh;right:-12vw;bottom:20vh;background:radial-gradient(ellipse,rgba(199,184,220,.2),transparent 70%);animation:kDrift 34s ease-in-out -9s infinite alternate-reverse}
+.k-fog.f3{width:40vw;height:40vw;left:50%;bottom:-6vh;transform:translateX(-50%);background:radial-gradient(circle,rgba(232,201,142,.16),transparent 62%);animation:kBreathe 9s ease-in-out infinite}
+@keyframes kDrift{from{transform:translateX(0)}to{transform:translateX(8vw)}}
+@keyframes kBreathe{0%,100%{opacity:.35}50%{opacity:.6}}
+
+.k-hero .kicker{color:var(--k-lilac-ink)}
+.k-hero .kicker::before{background:var(--k-gold)}
+.k-hero h1{
+  font-family:var(--k-voice);font-weight:500;
+  font-size:clamp(30px,4.6vw,62px);line-height:1.5;letter-spacing:.08em;
+  margin-top:3vh;max-width:15em;
+}
+html[lang="en"] .k-hero h1{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:1.2;max-width:13em}
+.k-hero h1 .line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.k-hero h1 .line span{display:inline-block;animation:riseIn 1.2s var(--ease) both}
+.k-hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.k-hero h1 .it{font-family:var(--serif);font-style:italic;color:var(--k-gold)}
+.k-hero .k-name{
+  margin-top:3.2vh;font-family:var(--serif);font-style:italic;font-size:clamp(15px,1.5vw,19px);
+  color:var(--k-gold);letter-spacing:.04em;animation:fadeUp 1s .35s var(--ease) both;
+}
+.k-hero .k-lede{
+  margin-top:1.6vh;max-width:34em;font-size:clamp(14px,1.25vw,16px);line-height:2.05;letter-spacing:.06em;
+  color:var(--k-fog);animation:fadeUp 1s .5s var(--ease) both;
+}
+html[lang="en"] .k-hero .k-lede{letter-spacing:.01em;line-height:1.8}
+.k-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4.4vh;animation:fadeUp 1s .65s var(--ease) both}
+
+/* ---------- buttons / badges ---------- */
+.k-btn{
+  display:inline-flex;align-items:center;gap:10px;min-height:46px;
+  padding:12px 22px;border-radius:99px;font-size:13px;letter-spacing:.1em;font-weight:400;
+  border:1px solid var(--k-line-strong);color:var(--k-text);background:rgba(23,21,34,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease);
+}
+html[lang="en"] .k-btn{letter-spacing:.04em}
+.k-btn:hover{border-color:var(--k-gold);color:var(--k-gold)}
+.k-btn i{font-size:12px}
+.k-soon{
+  display:inline-flex;align-items:center;gap:10px;min-height:46px;
+  padding:12px 22px;border-radius:99px;font-size:13px;letter-spacing:.1em;
+  color:var(--k-gold);border:1px solid rgba(232,201,142,.45);
+  background:linear-gradient(180deg,rgba(232,201,142,.1),rgba(232,201,142,.02));
+  box-shadow:0 0 24px rgba(232,201,142,.12) inset;
+}
+html[lang="en"] .k-soon{letter-spacing:.04em}
+
+/* ---------- sections ---------- */
+.kiri-world section{padding:16vh 6vw}
+.kiri-world .sec-head h2{color:var(--k-text)}
+.kiri-world .sec-head .num{color:var(--k-gold)}
+.kiri-world .sec-head .jp{color:var(--k-lilac)}
+.k-p{color:var(--k-lilac-ink);font-size:14.5px;line-height:2.1;letter-spacing:.05em}
+html[lang="en"] .k-p{font-size:15px;line-height:1.85;letter-spacing:.01em}
+.k-p + .k-p{margin-top:1.4em}
+.k-voice{
+  font-family:var(--k-voice);font-size:clamp(18px,1.9vw,24px);line-height:2;letter-spacing:.08em;color:var(--k-text);
+}
+html[lang="en"] .k-voice{font-family:var(--serif);font-style:italic;letter-spacing:.01em;line-height:1.7}
+.k-voice .who{display:block;margin-top:1em;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.24em;color:var(--k-lilac)}
+
+/* 01 Kiri */
+.k-meet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7vw;align-items:center;max-width:1180px}
+.k-mark{position:relative;width:min(320px,70vw);aspect-ratio:1;margin:0 auto}
+.k-mark::before{
+  content:"";position:absolute;inset:-18%;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,222,240,.18),rgba(199,184,220,.06) 45%,transparent 70%);
+  animation:kBreathe 8s ease-in-out infinite;
+}
+.k-mark img{position:relative;width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 0 0 1px var(--k-line),0 30px 80px rgba(0,0,0,.35)}
+.k-meet .k-voice{margin-bottom:4.4vh}
+
+/* 02 Journal */
+.k-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1180px}
+.k-step{
+  border:1px solid var(--k-line);border-radius:24px;padding:34px 30px 32px;
+  background:linear-gradient(180deg,rgba(40,35,58,.55),rgba(40,35,58,.2));
+  display:flex;flex-direction:column;gap:14px;
+}
+.k-step .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--k-line-strong);color:var(--k-gold);font-size:16px}
+.k-step .n{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--k-lilac);letter-spacing:.06em}
+.k-step h3{font-size:18px;font-weight:400;letter-spacing:.06em;line-height:1.6}
+html[lang="en"] .k-step h3{letter-spacing:.01em}
+.k-step p{color:var(--k-lilac-ink);font-size:14px;line-height:2;letter-spacing:.04em}
+html[lang="en"] .k-step p{line-height:1.75;letter-spacing:.01em}
+.k-note{margin-top:4vh;max-width:820px;color:var(--k-lilac);font-size:13px;line-height:2;letter-spacing:.04em}
+html[lang="en"] .k-note{line-height:1.75;letter-spacing:.01em}
+
+/* 03 Care */
+.k-care{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1180px}
+.k-care li{
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+  border-top:1px solid var(--k-line);padding:26px 4px 6px;
+}
+.k-care li i{color:var(--k-gold);font-size:15px;margin-top:.45em;width:18px;text-align:center}
+.k-care h3{font-size:16px;font-weight:400;letter-spacing:.06em;line-height:1.7;margin-bottom:6px}
+html[lang="en"] .k-care h3{letter-spacing:.01em}
+.k-care p{color:var(--k-lilac-ink);font-size:13.5px;line-height:2;letter-spacing:.04em}
+html[lang="en"] .k-care p{font-size:14px;line-height:1.75;letter-spacing:.01em}
+
+/* 04 Talk with Kiri — 有料のオプションは金の細い光で示す（新しい色は足さない） */
+.k-talk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6vw;align-items:center;max-width:1180px}
+.k-talk figure{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 1px rgba(232,201,142,.3),0 40px 90px rgba(0,0,0,.45)}
+.k-talk figure img{width:100%;height:100%;object-fit:cover;display:block}
+.k-talk figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 16px;font-size:11px;letter-spacing:.14em;color:var(--k-fog);background:linear-gradient(transparent,rgba(23,21,34,.8))}
+.k-plan{
+  position:relative;border-radius:28px;padding:40px 36px 34px;
+  background:linear-gradient(180deg,rgba(40,35,58,.75),rgba(23,21,34,.6));
+  border:1px solid rgba(232,201,142,.38);
+  box-shadow:0 0 0 6px rgba(232,201,142,.04),0 0 60px rgba(232,201,142,.08) inset;
+}
+.k-plan::before{ /* 上辺の灯り */
+  content:"";position:absolute;left:12%;right:12%;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--k-gold),transparent);
+}
+.k-plan .tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;color:var(--k-gold)}
+html[lang="en"] .k-plan .tag{letter-spacing:.14em}
+.k-plan h3{margin-top:14px;font-family:var(--k-voice);font-weight:500;font-size:clamp(24px,2.6vw,32px);letter-spacing:.1em;line-height:1.5}
+html[lang="en"] .k-plan h3{font-family:var(--serif);letter-spacing:.01em}
+.k-plan > .k-p{margin-top:14px}
+.k-promise{list-style:none;margin-top:26px;display:grid;gap:4px}
+.k-promise li{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--k-line)}
+.k-promise li i{color:var(--k-gold);font-size:14px;margin-top:.5em;width:18px;text-align:center}
+.k-promise strong{display:block;font-weight:400;font-size:15px;letter-spacing:.05em;color:var(--k-text);line-height:1.7}
+html[lang="en"] .k-promise strong{letter-spacing:.01em}
+.k-promise span{display:block;font-size:13px;color:var(--k-lilac-ink);line-height:1.9;letter-spacing:.03em;margin-top:2px}
+html[lang="en"] .k-promise span{letter-spacing:.01em;line-height:1.7}
+.k-fine{margin-top:22px;padding-top:18px;border-top:1px dashed var(--k-line-strong);font-size:12.5px;line-height:2;letter-spacing:.03em;color:var(--k-lilac)}
+html[lang="en"] .k-fine{line-height:1.75;letter-spacing:.01em}
+.k-fine a{color:var(--k-gold);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* 05 Valley */
+.k-valley{max-width:1180px}
+.k-valley figure{border-radius:28px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 0 0 1px var(--k-line),0 40px 90px rgba(0,0,0,.4)}
+.k-valley figure img{width:100%;height:100%;object-fit:cover;display:block}
+.k-valley .k-cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;margin-top:6vh}
+.k-valley .small-cap{margin-top:14px;font-size:11.5px;color:var(--k-lilac);letter-spacing:.08em}
+
+/* 06 Info */
+.k-info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:6vw;max-width:1180px;align-items:start}
+.k-table dl{display:grid;grid-template-columns:9em 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--k-line);font-size:14px;letter-spacing:.04em;line-height:1.9}
+html[lang="en"] .k-table dl{letter-spacing:.01em;grid-template-columns:10em 1fr}
+.k-table dl:last-child{border-bottom:1px solid var(--k-line)}
+.k-table dt{color:var(--k-lilac);font-size:12.5px;letter-spacing:.12em;padding-top:.15em}
+html[lang="en"] .k-table dt{letter-spacing:.06em}
+.k-table dd{color:var(--k-text)}
+.k-table dd a{color:var(--k-gold);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.k-links{display:grid;gap:10px}
+.k-links .k-btn{justify-content:space-between;width:100%}
+.k-links .lbl{font-size:11px;letter-spacing:.24em;color:var(--k-lilac);margin-bottom:6px}
+
+/* 夜の谷から会社のフッター（style.css の .contact の地色）へ、霧でつなぐ */
+.k-fade{height:16vh;background:linear-gradient(180deg,var(--k-night),var(--k-plum) 55%,#453b38)}
+
+/* reveal（main.js の .rv をそのまま使う） */
+
+@media (max-width:900px){
+  .k-meet,.k-talk,.k-info,.k-valley .k-cap{grid-template-columns:1fr;gap:6vh}
+  .k-steps{grid-template-columns:1fr}
+  .k-care{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .k-hero{padding:118px 6vw 40vh}
+  .k-hero .k-bg img{object-position:50% 100%}
+  .k-hero h1{font-size:26px;letter-spacing:.04em}
+  html[lang="en"] .k-hero h1{font-size:32px}
+  .k-hero .k-lede br{display:none}
+  .kiri-world section{padding:72px 6vw}
+  .k-plan{padding:30px 22px 26px;border-radius:22px}
+  .k-step{padding:26px 22px}
+  .k-table dl{grid-template-columns:1fr;gap:2px}
+  .k-cta .k-btn,.k-cta .k-soon{width:100%;justify-content:center}
+  .k-talk figure{aspect-ratio:4/4.4}
+}
+@media (prefers-reduced-motion:reduce){
+  .k-fog,.k-mark::before{animation:none}
+}
