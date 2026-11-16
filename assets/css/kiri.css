@@ -27,7 +27,8 @@
   padding:24vh 6vw 14vh;overflow:hidden;
 }
 .k-hero .k-bg{position:absolute;inset:0;z-index:-3}
-.k-hero .k-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
+.k-hero .k-bg img{width:100%;height:100%;object-fit:cover;object-position:74% 72%;display:block}
+@media (max-width:700px){.k-hero .k-bg img{object-position:90% 72%}}
 .k-hero::before{ /* 文字を読むための夜の帳 */
   content:"";position:absolute;inset:0;z-index:-2;
   background:
@@ -174,6 +175,7 @@ html[lang="en"] .k-fine{line-height:1.75;letter-spacing:.01em}
 .k-valley figure img{width:100%;height:100%;object-fit:cover;display:block}
 .k-valley .k-cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;margin-top:6vh}
 .k-valley .small-cap{margin-top:14px;font-size:11.5px;color:var(--k-lilac);letter-spacing:.08em}
+.k-valley .small-cap + figure{margin-top:7vh}
 
 /* 06 Info */
 .k-info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:6vw;max-width:1180px;align-items:start}
