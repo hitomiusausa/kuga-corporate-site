@@ -131,6 +131,13 @@ html[lang="en"] .k-step p{line-height:1.75;letter-spacing:.01em}
 .k-note{margin-top:4vh;max-width:820px;color:var(--k-lilac);font-size:13px;line-height:2;letter-spacing:.04em}
 html[lang="en"] .k-note{line-height:1.75;letter-spacing:.01em}
 
+/* アプリの画面4枚（朝・もっと詳しく・夜・振り返り） */
+.k-steps.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1280px}
+.k-steps.four .k-step{padding:22px 20px 28px}
+.k-steps.four .k-step h3{font-size:17px}
+@media (min-width:641px) and (max-width:1100px){.k-steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.k-steps.four{grid-template-columns:1fr}}
+
 /* 03 Care */
 .k-care{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1180px}
 .k-care li{
@@ -173,6 +180,28 @@ html[lang="en"] .k-promise span{letter-spacing:.01em;line-height:1.7}
 .k-fine{margin-top:22px;padding-top:18px;border-top:1px dashed var(--k-line-strong);font-size:12.5px;line-height:2;letter-spacing:.03em;color:var(--k-lilac)}
 html[lang="en"] .k-fine{line-height:1.75;letter-spacing:.01em}
 .k-fine a{color:var(--k-gold);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.k-lead .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--k-gold)}
+.k-lead h3{margin-top:16px;font-family:var(--k-voice);font-weight:500;font-size:clamp(26px,3.2vw,42px);letter-spacing:.08em;line-height:1.5}
+html[lang="en"] .k-lead h3{font-family:var(--serif);letter-spacing:.01em}
+.k-lead .k-p{margin-top:18px}
+.k-lead .k-free{font-size:13px;color:var(--k-lilac);padding-left:16px;border-left:1px solid var(--k-gold)}
+.k-trial{display:inline-block;margin-top:24px;padding:10px 18px;border:1px solid rgba(232,201,142,.45);border-radius:18px;color:var(--k-gold);font-size:14px;line-height:1.7;letter-spacing:.03em}
+.k-nb{display:inline-block}
+.k-paid{margin-top:7vh}
+.k-step.k-gold{border-color:rgba(232,201,142,.38);background:linear-gradient(180deg,rgba(40,35,58,.75),rgba(23,21,34,.6))}
+.k-gold h3 i{color:var(--k-gold);font-size:.85em;margin-right:10px}
+.k-hum{margin-top:18px;display:grid;gap:8px}
+.k-step .k-hum p{font-size:12px;margin:0;color:var(--k-lilac)}
+.k-hum button{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--k-line-strong);background:rgba(23,21,34,.35);color:var(--k-text);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.k-hum button:hover,.k-hum button.on{border-color:var(--k-gold);color:var(--k-gold)}
+.k-hum button:focus-visible{outline:2px solid var(--k-gold);outline-offset:2px}
+.k-hum button i{color:var(--k-gold);font-size:12px;width:14px;flex:none}
+.k-close{margin-top:5vh;max-width:1180px;text-align:center}
+.k-plan.k-close h3{margin-top:0}
+.k-close .k-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.k-close .k-fine{text-align:left}
+@media (max-width:640px){.k-close .k-cta{flex-direction:column}}
 
 /* 05 Valley */
 .k-valley{max-width:1180px}
