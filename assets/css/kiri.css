@@ -189,8 +189,10 @@ html[lang="en"] .k-lead h3{font-family:var(--serif);letter-spacing:.01em}
 .k-paid{margin-top:7vh}
 .k-step.k-gold{border-color:rgba(232,201,142,.38);background:linear-gradient(180deg,rgba(40,35,58,.75),rgba(23,21,34,.6))}
 .k-gold h3 i{color:var(--k-gold);font-size:.85em;margin-right:10px}
-.k-hum{margin-top:18px;display:grid;gap:8px}
-.k-step .k-hum p{font-size:12px;margin:0;color:var(--k-lilac)}
+.k-hum{margin-top:30px;max-width:1180px;display:grid;gap:8px}
+.k-hum p{font-size:13px;margin:0;color:var(--k-lilac);display:flex;align-items:center;gap:8px}
+.k-hum p i{color:var(--k-gold)}
+@media (min-width:761px){.k-hum{grid-template-columns:auto repeat(3,auto);justify-content:start;align-items:center;gap:14px}}
 .k-hum button{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--k-line-strong);background:rgba(23,21,34,.35);color:var(--k-text);font:inherit;font-size:13px;text-align:left;cursor:pointer}
 .k-hum button:hover,.k-hum button.on{border-color:var(--k-gold);color:var(--k-gold)}
 .k-hum button:focus-visible{outline:2px solid var(--k-gold);outline-offset:2px}
@@ -284,8 +286,8 @@ html[lang="ja"] .kiri-world :is(p,h3,dd,figcaption){word-break:keep-all;overflow
   .k-arrow:focus-visible{outline:2px solid var(--k-gold);outline-offset:2px}
   .k-dots{display:flex;justify-content:center;margin-top:6px}
   .k-dots button{width:32px;height:32px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-  .k-dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--k-lilac);opacity:.4;transition:width .25s,opacity .25s,background .25s}
-  .k-dots button[aria-current]::before{width:20px;background:var(--k-gold);opacity:1}
+  .k-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(199,184,220,.4)}
+  .k-dots button.on::before{background:var(--k-gold)}
   .k-dots button:focus-visible{outline:2px solid var(--k-gold);outline-offset:-3px;border-radius:8px}
 }
 @media (max-width:640px){
@@ -326,4 +328,50 @@ html[lang="ja"] .kiri-world :is(p,h3,dd,figcaption){word-break:keep-all;overflow
 
 @media (prefers-reduced-motion:reduce){
   .kiri-world section::after,.k-fog,.k-mark::before{animation:none}
+}
+
+/* ---------- スマホの見やすさ（2026-12-10 iPhone で確認） ---------- */
+/* Safari は上下の帯を地の色で染めるので、地も夜色にする */
+html:has(body.kiri-page),body.kiri-page{background:#171522}
+.k-soon{background:rgba(23,21,34,.82);color:#f6e3bd;font-weight:500;border-color:rgba(232,201,142,.75);box-shadow:none}
+@media (max-width:760px){
+  /* 会社のメニュー：右上の小さなボタンにして、読み進める間は隠す */
+  .kiri-page nav{
+    left:auto;right:12px;top:calc(10px + env(safe-area-inset-top));gap:0;padding:0;
+    background:rgba(23,21,34,.72);border-color:var(--k-line-strong);box-shadow:none;
+    transform:none;transition:transform .35s var(--ease),opacity .35s,visibility .35s;
+  }
+  .kiri-page nav .logo{font-size:0;gap:0;width:44px;height:44px;justify-content:center}
+  .kiri-page nav .logo img{width:26px;height:26px}
+  .kiri-page nav .menu-btn{margin:0 2px 0 -6px}
+  .kiri-page nav .menu-btn span{background:var(--k-text)}
+  .kiri-page.nav-away:not(.menu-open) nav:not(:focus-within){transform:translateY(-90px);opacity:0;visibility:hidden}
+
+  .kiri-world,.k-p,.k-step p,.k-care p,.k-note,.k-fine,.k-table dd{font-weight:400}
+  .k-p,.k-step p,.k-care p,.k-hero .k-lede{font-size:15px;line-height:1.95;letter-spacing:.01em}
+  .k-note,.k-fine{font-size:13px;line-height:1.85;letter-spacing:0}
+  .k-ln{display:inline}
+  html[lang="ja"] .kiri-world :is(.k-p,.k-step p:not(.n),.k-care p,.k-note,.k-fine,.k-lede,dd){word-break:normal}
+  html[lang="ja"] .kiri-world :is(.k-p,.k-step p:not(.n),.k-care p,.k-note,.k-fine){text-align:justify;text-justify:inter-character}
+  html[lang="ja"] .kiri-world :is(.k-free,.k-lede){word-break:keep-all!important;text-align:left!important}
+  .w{white-space:nowrap}
+
+  .kiri-world section{padding:60px 6vw}
+  .kiri-world .sec-head{margin-bottom:28px;row-gap:10px}
+  .kiri-world .sec-head .jp{flex-basis:100%;padding-left:0;letter-spacing:.16em;font-size:12px}
+
+  .k-hero{min-height:0;padding:76px 6vw 74vw}
+  .k-hero .k-bg{height:86vw}
+  .k-hero .kicker{margin-bottom:0}
+  .k-hero h1{margin-top:22px}
+  .k-hero .k-name{margin-top:12px}
+  .k-hero .k-lede{margin-top:10px;color:var(--k-text)}
+  .k-cta{margin-top:20px}
+  .k-cta .k-btn{background:rgba(23,21,34,.72)}
+
+  .k-meet{gap:30px}
+  .k-mark{width:min(170px,44vw)}
+  .k-meet .k-voice{margin-bottom:22px;text-align:center}
+  .k-paid{margin-top:36px}
+  #meet::after,#talk::after,#info::after{top:-40px;height:150px;-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 70px,transparent 130px);mask-image:linear-gradient(transparent,#000 40px,#000 70px,transparent 130px)}
 }
