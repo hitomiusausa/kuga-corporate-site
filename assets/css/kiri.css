@@ -28,7 +28,7 @@
 }
 .k-hero .k-bg{position:absolute;inset:0;z-index:-3}
 .k-hero .k-bg img{width:100%;height:100%;object-fit:cover;object-position:74% 72%;display:block}
-@media (max-width:700px){.k-hero .k-bg img{object-position:90% 72%}}
+@media (max-width:900px){.k-hero .k-bg img{object-position:97% 72%}}
 .k-hero::before{ /* 文字を読むための夜の帳 */
   content:"";position:absolute;inset:0;z-index:-2;
   background:
@@ -117,6 +117,11 @@ html[lang="en"] .k-voice{font-family:var(--serif);font-style:italic;letter-spaci
   background:linear-gradient(180deg,rgba(40,35,58,.55),rgba(40,35,58,.2));
   display:flex;flex-direction:column;gap:14px;
 }
+.k-phone{ /* アプリの画面（見本）。端末のふちは線だけで示す */
+  width:min(100%,260px);margin:0 auto 14px;padding:7px;border-radius:38px;
+  background:#0e0c16;box-shadow:0 0 0 1px var(--k-line-strong),0 26px 60px rgba(0,0,0,.4);
+}
+.k-phone img{width:100%;height:auto;display:block;border-radius:31px}
 .k-step .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--k-line-strong);color:var(--k-gold);font-size:16px}
 .k-step .n{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--k-lilac);letter-spacing:.06em}
 .k-step h3{font-size:18px;font-weight:400;letter-spacing:.06em;line-height:1.6}
@@ -193,6 +198,9 @@ html[lang="en"] .k-table dt{letter-spacing:.06em}
 /* 夜の谷から会社のフッター（style.css の .contact の地色）へ、霧でつなぐ */
 .k-fade{height:16vh;background:linear-gradient(180deg,var(--k-night),var(--k-plum) 55%,#453b38)}
 
+/* 段落の最後の数文字だけが次の行に落ちないようにする（kiri.html の末尾の script） */
+.k-keep{white-space:nowrap}
+
 /* reveal（main.js の .rv をそのまま使う） */
 
 @media (max-width:900px){
@@ -201,17 +209,25 @@ html[lang="en"] .k-table dt{letter-spacing:.06em}
   .k-care{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .k-hero{padding:118px 6vw 40vh}
+  .k-hero{padding:100px 6vw 46vw}
+  /* スマホは縦長の絵を下に敷き、上を夜にとかす（最初の画面に Kiri が入る。月は文字に重なるので切る） */
+  .k-hero .k-bg{top:auto;height:88vw}
   .k-hero .k-bg img{object-position:50% 100%}
-  .k-hero h1{font-size:26px;letter-spacing:.04em}
+  .k-hero .k-bg::after{content:"";position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(180deg,var(--k-night),rgba(23,21,34,0))}
+  .k-hero::before{background:linear-gradient(180deg,rgba(23,21,34,0) 86%,var(--k-night) 100%)}
+  .k-talk figure{display:none} /* トップと同じ絵なので、スマホでは重ねて出さない */
+  .k-hero h1{font-size:min(26px,6.9vw);letter-spacing:.04em}
   html[lang="en"] .k-hero h1{font-size:32px}
   .k-hero .k-lede br{display:none}
   .kiri-world section{padding:72px 6vw}
   .k-plan{padding:30px 22px 26px;border-radius:22px}
   .k-step{padding:26px 22px}
   .k-table dl{grid-template-columns:1fr;gap:2px}
-  .k-cta .k-btn,.k-cta .k-soon{width:100%;justify-content:center}
-  .k-talk figure{aspect-ratio:4/4.4}
+  .k-hero h1{margin-top:2vh}
+  .k-hero .k-name{margin-top:1.6vh}
+  .k-hero .k-lede{margin-top:1.2vh;line-height:1.9}
+  .k-cta{gap:8px;margin-top:2.6vh}
+  .k-cta .k-btn,.k-cta .k-soon{flex:1 1 auto;justify-content:center;padding:12px 10px;gap:7px;font-size:12px;letter-spacing:.02em;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
   .k-fog,.k-mark::before{animation:none}

@@ -28,7 +28,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261115a">
 <link rel="stylesheet" href="../assets/css/kiri.css?v=20261116b">
-<link rel="preload" as="image" href="../assets/img/kiri-forest.webp">
+<link rel="preload" as="image" href="../assets/img/kiri-forest.webp" media="(min-width:641px)">
+<link rel="preload" as="image" href="../assets/img/kiri-forest-sp.webp" media="(max-width:640px)">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kiri - Mind & Energy Note", "alternateName": "Kiri", "url": "https://kugainc.com/en/kiri", "operatingSystem": "iOS, Web", "inLanguage": "ja", "description": "A quiet journal: write down your mood and your day, then look back on it with Kiri, a small fairy of a misty valley. Entries are stored on the user's device.", "image": "https://kugainc.com/assets/img/ogp-kiri.jpg", "publisher": {"@type": "Organization", "@id": "https://kugainc.com/#organization", "name": "KUGA Inc.", "url": "https://kugainc.com/en/"}}</script>
 </head>
 <body class="kiri-page">
@@ -59,7 +60,7 @@
 <main class="kiri-world">
 
   <header class="k-hero">
-    <div class="k-bg"><img src="../assets/img/kiri-forest.webp" alt="A misty valley under the moon. A stream reflects the moonlight, and at the roots of an old tree, beside a lantern and a journal, Kiri, a rabbit of pale rainbow mist, glows softly." width="1600" height="897" fetchpriority="high"></div>
+    <div class="k-bg"><picture><source media="(max-width:640px)" srcset="../assets/img/kiri-forest-sp.webp"><img src="../assets/img/kiri-forest.webp" alt="A misty valley under the moon. A stream reflects the moonlight, and at the roots of an old tree, beside a lantern and a journal, Kiri, a rabbit of pale rainbow mist, glows softly." width="1600" height="897" fetchpriority="high"></picture></div>
     <div class="k-fog f1" aria-hidden="true"></div>
     <div class="k-fog f2" aria-hidden="true"></div>
     <div class="k-fog f3" aria-hidden="true"></div>
@@ -85,36 +86,36 @@
       <div class="rv rv-d2">
         <p class="k-voice">No need to hurry.<br>Hearts are like the mist —<br>thick on some days, thin on others.<span class="who">— KIRI</span></p>
         <p class="k-p">Kiri is a rabbit-shaped fairy who lives in a misty valley. Born on a night when moonlight melted into deep fog, Kiri is half-transparent and makes a home at the roots of the oldest tree in the valley.</p>
-        <p class="k-p">Kiri would rather watch a worry quietly than "fix" it. Whatever you write about your day, Kiri receives it through the mist — without rushing you, and without deciding things for you.</p>
+        <p class="k-p">Kiri can't "fix" your worries, but wraps them softly in gentle mist. Whatever you write about your day, Kiri receives it through the mist — without rushing you, and without deciding things for you.</p>
       </div>
     </div>
   </section>
 
   <section id="journal">
     <div class="sec-head rv">
-      <span class="num">02</span><h2>Journal</h2><span class="jp">WRITE, THEN LOOK BACK</span>
+      <span class="num">02</span><h2>Journal</h2><span class="jp">MORNING, EVENING, LOOKING BACK</span>
     </div>
     <div class="k-steps">
       <div class="k-step rv">
-        <div class="ic" aria-hidden="true"><i class="fa-solid fa-feather"></i></div>
-        <p class="n">i. Write</p>
-        <h3>Your mood and your day, in a few lines</h3>
-        <p>Pick one mood, then jot down what happened and what you sensed. It doesn't have to be a long entry.</p>
+        <div class="k-phone"><img src="../assets/img/kiri-app-morning.webp" alt="Morning screen: the color of the day shown large against the pale shades of dawn" width="640" height="1385" loading="lazy"></div>
+        <p class="n">i. Morning</p>
+        <h3>Mornings begin with a whisper</h3>
+        <p>Kiri brings you small hints for the day: a color, a number, a direction. They come from the rhythms of the East Asian calendar (known as Four Pillars) and your biorhythm.</p>
       </div>
       <div class="k-step rv rv-d1">
-        <div class="ic" aria-hidden="true"><i class="fa-solid fa-moon"></i></div>
-        <p class="n">ii. Read</p>
-        <h3>Kiri puts it into gentle words</h3>
-        <p>Kiri reads your entry alongside the East Asian sexagenary calendar (known as Four Pillars) and your biorhythm, with small hints of color, number and direction.</p>
+        <div class="k-phone"><img src="../assets/img/kiri-app-evening.webp" alt="Evening screen: Kiri's reflection on the day, followed by a few words for tomorrow" width="640" height="1385" loading="lazy"></div>
+        <p class="n">ii. Evening</p>
+        <h3>Evenings are for your journal</h3>
+        <p>Pick one mood, then jot down what happened and what you sensed. It doesn't have to be long; one thought is enough. Kiri looks back on your day in gentle words and leaves you a few for tomorrow.</p>
       </div>
       <div class="k-step rv rv-d2">
-        <div class="ic" aria-hidden="true"><i class="fa-regular fa-calendar"></i></div>
+        <div class="k-phone"><img src="../assets/img/kiri-app-lookback.webp" alt="Look Back screen: a monthly calendar marked with the mood chosen each day" width="640" height="1385" loading="lazy"></div>
         <p class="n">iii. Look back</p>
-        <h3>A monthly calendar to look back on</h3>
-        <p>The moods you chose and a line from Kiri line up on a calendar, along with the moods you picked most that month — just the counts. Up to 365 entries are kept.</p>
+        <h3>Look back, month by month</h3>
+        <p>The moods you chose and a line from Kiri line up on a calendar, and you can quietly look back on the moods you picked most that month. Up to 365 entries are kept.</p>
       </div>
     </div>
-    <p class="k-note rv">Kiri's words are reflections written by AI. They do not predict the future or diagnose anything. Please use them as one small way to look at your day.</p>
+    <p class="k-note rv">The app is in Japanese; the entries and messages on these screens are samples. Kiri's words are reflections written by AI. They do not predict the future or diagnose anything. Please use them as one small way to look at your day.</p>
   </section>
 
   <section id="care">
@@ -166,7 +167,7 @@
         <ul class="k-promise">
           <li><i class="fa-regular fa-comment" aria-hidden="true"></i><div><strong>Talk with Kiri</strong><span>About today, or about nothing in particular. Up to 60 messages a day; Kiri replies slowly.</span></div></li>
           <li><i class="fa-regular fa-envelope" aria-hidden="true"></i><div><strong>A letter from Kiri when each month ends</strong><span>For months with entries on 3 or more days. Letters stay on your device and remain readable after you cancel.</span></div></li>
-          <li><i class="fa-solid fa-feather" aria-hidden="true"></i><div><strong>A writing prompt</strong><span>For days when you're not sure what to write: one small question from Kiri, every day.</span></div></li>
+          <li><i class="fa-solid fa-music" aria-hidden="true"></i><div><strong>Kiri's Humming, before you sleep</strong><span>Three soft pieces of music drifting in from the misty valley. A sleep timer lets them fade quietly to a stop.</span></div></li>
         </ul>
         <p class="k-fine">Please check the App Store purchase screen for price, period and any trial. The subscription renews automatically; you can cancel anytime in iPhone Settings → your name → Subscriptions. See the <a href="https://kiri.kugainc.com/terms" target="_blank" rel="noopener">Terms</a> and the <a href="https://kiri.kugainc.com/legal" target="_blank" rel="noopener">Specified Commercial Transactions Act notice</a> (in Japanese).</p>
       </div>
@@ -201,7 +202,7 @@
         <dl><dt>Name</dt><dd>Kiri - Mind &amp; Energy Note</dd></dl>
         <dl><dt>Language</dt><dd>Japanese</dd></dl>
         <dl><dt>Platforms</dt><dd>iPhone app (App Store, coming soon)<br>Web version (free trial): <a href="https://kiri.kugainc.com/" target="_blank" rel="noopener">kiri.kugainc.com</a></dd></dl>
-        <dl><dt>Price</dt><dd>Journaling, readings and looking back are free. "Talk with Kiri" is a monthly subscription inside the iPhone app (price as shown on the App Store).</dd></dl>
+        <dl><dt>Price</dt><dd>Morning hints, journaling, readings and looking back are free. "Talk with Kiri" is a monthly subscription inside the iPhone app (price as shown on the App Store).</dd></dl>
         <dl><dt>Operator</dt><dd>KUGA Inc.</dd></dl>
         <dl><dt>Contact</dt><dd><a href="mailto:info@kugainc.com">info@kugainc.com</a></dd></dl>
       </div>
