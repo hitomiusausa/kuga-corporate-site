@@ -375,3 +375,19 @@ html:has(body.kiri-page),body.kiri-page{background:#171522}
   .k-paid{margin-top:36px}
   #meet::after,#talk::after,#info::after{top:-40px;height:150px;-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 70px,transparent 130px);mask-image:linear-gradient(transparent,#000 40px,#000 70px,transparent 130px)}
 }
+
+/* ---------- アプリの画面の拡大 ---------- */
+.k-zoom{display:block;position:relative;width:100%;padding:0;border:0;background:none;border-radius:31px;cursor:zoom-in;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.k-zoom:focus-visible{outline:2px solid var(--k-gold);outline-offset:3px}
+.k-zoom-ic{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--k-gold);background:rgba(23,21,34,.82);border:1px solid rgba(232,201,142,.5)}
+html.k-viewing,html.k-viewing body{overflow:hidden}
+.k-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(14,12,22,.96);color:var(--k-text)}
+.k-view::backdrop{background:rgba(14,12,22,.96)}
+.k-view-body{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(70px + env(safe-area-inset-top)) 4vw calc(96px + env(safe-area-inset-bottom));cursor:zoom-out}
+.k-view-body img{display:block;width:min(100%,440px);height:auto;margin:0 auto;border-radius:28px;box-shadow:0 0 0 1px var(--k-line-strong)}
+.k-view button{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--k-gold);background:rgba(23,21,34,.92);border:1px solid rgba(232,201,142,.6);cursor:pointer}
+.k-view button:focus-visible{outline:2px solid var(--k-gold);outline-offset:2px}
+.k-view button:disabled{opacity:.25;cursor:default}
+.k-view-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px}
+.k-view-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(92vw,440px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.k-view-bar p{flex:1;text-align:center;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:99px;background:rgba(23,21,34,.92)}
