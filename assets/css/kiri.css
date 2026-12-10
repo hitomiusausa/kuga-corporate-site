@@ -223,10 +223,11 @@ html[lang="en"] .k-table dt{letter-spacing:.06em}
 .k-links .lbl{font-size:11px;letter-spacing:.24em;color:var(--k-lilac);margin-bottom:6px}
 
 /* 夜の谷から会社のフッター（style.css の .contact の地色）へ、霧でつなぐ */
-.k-fade{height:16vh;background:linear-gradient(180deg,var(--k-night),var(--k-plum) 55%,#453b38)}
+.k-fade{height:24vh;background:linear-gradient(180deg,rgba(69,59,56,0),rgba(69,59,56,.35) 45%,#453b38)}
 
-/* 段落の最後の数文字だけが次の行に落ちないようにする（kiri.html の末尾の script） */
-.k-keep{white-space:nowrap}
+/* 日本語は語のまとまり（<wbr>）でだけ折り返す。文を直したら kiri-site-wrap.py を走らせる */
+html[lang="ja"] .kiri-world :is(p,h3,dd,figcaption){word-break:keep-all;overflow-wrap:break-word}
+.k-ln{display:block}
 
 /* reveal（main.js の .rv をそのまま使う） */
 
@@ -256,7 +257,7 @@ html[lang="en"] .k-table dt{letter-spacing:.06em}
   .k-cta .k-btn,.k-cta .k-soon{flex:1 1 auto;justify-content:center;padding:12px 10px;gap:7px;font-size:12px;letter-spacing:.02em;white-space:nowrap}
 }
 /* スマホ・タブレット：アプリの画面は横スクロール（次のカードを少し見せる） */
-.k-dots{display:none}
+.k-dots,.k-arrow{display:none}
 @media (max-width:1100px){
   .kiri-world .k-steps,.kiri-world .k-steps.four{
     display:flex;gap:14px;max-width:none;margin-left:-6vw;margin-right:-6vw;padding:4px 6vw 10px;
@@ -271,12 +272,58 @@ html[lang="en"] .k-table dt{letter-spacing:.06em}
   .kiri-world .k-steps .k-step h3{font-size:16px;letter-spacing:.02em}
   .k-gold h3 i{margin-right:7px}
   .k-hum button{font-size:12.5px;letter-spacing:0;gap:8px;padding:8px 12px}
+  .k-slide{position:relative}
+  .k-arrow{
+    position:absolute;top:var(--arrow-y,40%);z-index:2;width:44px;height:44px;margin-top:-22px;padding:0;
+    display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--k-gold);font-size:15px;
+    border:1px solid rgba(232,201,142,.55);background:rgba(23,21,34,.86);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .25s;
+  }
+  .k-arrow.prev{left:calc(8px - 6vw)}
+  .k-arrow.next{right:calc(8px - 6vw)}
+  .k-arrow:disabled{opacity:0;pointer-events:none}
+  .k-arrow:focus-visible{outline:2px solid var(--k-gold);outline-offset:2px}
   .k-dots{display:flex;justify-content:center;margin-top:6px}
   .k-dots button{width:32px;height:32px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
   .k-dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--k-lilac);opacity:.4;transition:width .25s,opacity .25s,background .25s}
   .k-dots button[aria-current]::before{width:20px;background:var(--k-gold);opacity:1}
   .k-dots button:focus-visible{outline:2px solid var(--k-gold);outline-offset:-3px;border-radius:8px}
 }
+@media (max-width:640px){
+  /* 1枚をまんなかに置き、矢印が画面の絵の左右に来るようにする */
+  .kiri-world .k-steps,.kiri-world .k-steps.four{--card:min(76vw,320px);padding-left:calc(50vw - var(--card)/2);padding-right:calc(50vw - var(--card)/2);scroll-padding:0}
+  .kiri-world .k-steps .k-step{scroll-snap-align:center}
+  .k-steps .k-phone{width:min(100%,57vw)}
+}
+/* 背景：節ごとに光の色をゆっくり移し、星と霧を重ねる（濃淡のしま防止に細かな粒を敷く） */
+.kiri-world{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),linear-gradient(180deg,#171522 0%,#171522 10%,#1b1a33 18%,#2a1f3a 32%,#1b1c3a 50%,#16263a 64%,#1b2537 76%,#2a2138 90%,#2e2534 100%)}
+.kiri-world section::before,.kiri-world section::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.kiri-world section::before{inset:-18vh 0;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 26vh,#000 calc(100% - 26vh),transparent);mask-image:linear-gradient(transparent,#000 26vh,#000 calc(100% - 26vh),transparent)}
+#meet::before{top:0!important}
+/* トップの絵は、下の夜へ溶かす（境目の線を出さない） */
+.k-hero .k-bg,.k-hero::before{-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
+#meet::before{background-image:radial-gradient(60% 46% at 82% 34%,rgba(128,104,190,0.34),rgba(128,104,190,0) 70%),radial-gradient(60% 50% at 8% 60%,rgba(70,104,176,0.3),rgba(70,104,176,0) 70%)}
+#journal::before{background-image:radial-gradient(64% 40% at 10% 42%,rgba(226,158,140,0.24),rgba(226,158,140,0) 70%),radial-gradient(60% 42% at 52% 56%,rgba(176,120,184,0.24),rgba(176,120,184,0) 70%),radial-gradient(56% 46% at 96% 62%,rgba(66,92,176,0.34),rgba(66,92,176,0) 70%)}
+#talk::before{background-image:radial-gradient(58% 30% at 16% 20%,rgba(232,201,142,0.2),rgba(232,201,142,0) 70%),radial-gradient(70% 36% at 88% 36%,rgba(92,84,190,0.34),rgba(92,84,190,0) 70%),radial-gradient(70% 34% at 30% 80%,rgba(168,96,160,0.24),rgba(168,96,160,0) 70%)}
+#care::before{background-image:radial-gradient(64% 60% at 14% 50%,rgba(64,150,168,0.28),rgba(64,150,168,0) 70%),radial-gradient(60% 60% at 92% 60%,rgba(92,110,200,0.28),rgba(92,110,200,0) 70%)}
+#valley::before{background-image:radial-gradient(70% 36% at 84% 26%,rgba(108,176,140,0.24),rgba(108,176,140,0) 70%),radial-gradient(64% 36% at 12% 50%,rgba(132,112,208,0.3),rgba(132,112,208,0) 70%),radial-gradient(60% 34% at 78% 84%,rgba(224,150,170,0.22),rgba(224,150,170,0) 70%)}
+#info::before{background-image:radial-gradient(64% 60% at 86% 40%,rgba(214,140,150,0.26),rgba(214,140,150,0) 70%),radial-gradient(60% 60% at 10% 64%,rgba(120,96,180,0.28),rgba(120,96,180,0) 70%)}
+/* 星（Kiri・Talk・Info）／流れる霧（Journal・Care・Valley） */
+#meet::after,#talk::after,#info::after{left:0;right:0;top:-120px;height:300px;background-image:radial-gradient(circle at 341px 32px,rgba(230,222,240,0.45) 0,rgba(230,222,240,0) 2.7px),radial-gradient(circle at 195px 306px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0) 1.9px),radial-gradient(circle at 27px 52px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0) 1.9px),radial-gradient(circle at 131px 54px,rgba(255,255,255,0.6) 0,rgba(255,255,255,0) 3.5px),radial-gradient(circle at 71px 493px,rgba(232,201,142,0.45) 0,rgba(232,201,142,0) 3.5px),radial-gradient(circle at 306px 493px,rgba(232,201,142,0.85) 0,rgba(232,201,142,0) 2.2px),radial-gradient(circle at 211px 33px,rgba(232,201,142,0.85) 0,rgba(232,201,142,0) 1.9px),radial-gradient(circle at 447px 76px,rgba(232,201,142,0.45) 0,rgba(232,201,142,0) 2.2px),radial-gradient(circle at 284px 68px,rgba(255,255,255,0.6) 0,rgba(255,255,255,0) 2.7px),radial-gradient(circle at 100px 60px,rgba(232,201,142,0.85) 0,rgba(232,201,142,0) 2.7px),radial-gradient(circle at 288px 372px,rgba(255,255,255,0.6) 0,rgba(255,255,255,0) 2.2px),radial-gradient(circle at 324px 113px,rgba(255,255,255,0.85) 0,rgba(255,255,255,0) 1.9px),radial-gradient(circle at 226px 405px,rgba(232,201,142,0.85) 0,rgba(232,201,142,0) 3.5px),radial-gradient(circle at 240px 193px,rgba(232,201,142,0.6) 0,rgba(232,201,142,0) 2.7px),radial-gradient(circle at 365px 407px,rgba(255,255,255,0.45) 0,rgba(255,255,255,0) 2.7px),radial-gradient(circle at 161px 276px,rgba(232,201,142,0.45) 0,rgba(232,201,142,0) 2.2px);background-size:460px 520px;
+  -webkit-mask-image:linear-gradient(transparent,#000 60px,#000 170px,transparent 300px);mask-image:linear-gradient(transparent,#000 60px,#000 170px,transparent 300px);animation:kTwinkle 7s ease-in-out infinite alternate}
+#talk::after{animation-duration:9s}
+#journal::after,#care::after,#valley::after{left:-30%;width:160%;top:-6%;height:112%;
+  background:radial-gradient(38% 16% at 30% 14%,rgba(230,222,240,.11),transparent 72%),radial-gradient(46% 18% at 70% 52%,rgba(190,204,240,.10),transparent 72%),radial-gradient(40% 16% at 28% 90%,rgba(230,222,240,.10),transparent 72%);
+  animation:kMist 38s ease-in-out infinite alternate}
+#care::after{animation-duration:46s;animation-direction:alternate-reverse}
+@keyframes kTwinkle{from{opacity:.35}to{opacity:.95}}
+@keyframes kMist{from{transform:translateX(-7%)}to{transform:translateX(9%)}}
+@media (max-width:640px){
+  .k-hero .k-bg{-webkit-mask-image:linear-gradient(transparent,#000 42%,#000 74%,transparent 99%);mask-image:linear-gradient(transparent,#000 42%,#000 74%,transparent 99%)}
+  .k-hero::before,.k-hero .k-bg::after{display:none}
+  /* 縦長の画面では光を広めに */
+  .kiri-world section::before{inset:-12vh -40%}
+}
+
 @media (prefers-reduced-motion:reduce){
-  .k-fog,.k-mark::before{animation:none}
+  .kiri-world section::after,.k-fog,.k-mark::before{animation:none}
 }

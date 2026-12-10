@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Hanken+Grotesk:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261115a">
-<link rel="stylesheet" href="../assets/css/kiri.css?v=20261210g">
+<link rel="stylesheet" href="../assets/css/kiri.css?v=20261210k">
 <link rel="preload" as="image" href="../assets/img/kiri-forest.webp" media="(min-width:641px)">
 <link rel="preload" as="image" href="../assets/img/kiri-forest-sp.webp" media="(max-width:640px)">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kiri - Mind & Energy Note", "alternateName": "Kiri", "url": "https://kugainc.com/en/kiri", "operatingSystem": "iOS, Web", "inLanguage": "ja", "description": "A quiet journal: write down your mood and your day, then look back on it with Kiri, a small fairy of a misty valley. Entries are stored on the user's device.", "image": "https://kugainc.com/assets/img/ogp-kiri.jpg", "publisher": {"@type": "Organization", "@id": "https://kugainc.com/#organization", "name": "KUGA Inc.", "url": "https://kugainc.com/en/"}}</script>
@@ -287,25 +287,37 @@
 })();
 </script>
 <script>
-/* 横スクロールのカードの下に、いま何枚目かの点を出す */
+/* 横スクロールのカード：左右の矢印と、いま何枚目かの点 */
 document.querySelectorAll('.k-steps').forEach(function(s){
-  var cs=[].slice.call(s.children),d=document.createElement('div');d.className='k-dots';
-  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  s.tabIndex=0;s.setAttribute('role','group');s.setAttribute('aria-label','App screens (scroll sideways)');
+  var T=['App screens (scroll sideways)','Previous screen','Next screen'],cs=[].slice.call(s.children),w=document.createElement('div'),d=document.createElement('div');
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,k=0;
+  w.className='k-slide';s.before(w);w.appendChild(s);
+  d.className='k-dots';w.after(d);
+  s.setAttribute('role','group');s.setAttribute('aria-label',T[0]);
   function x(c){return c.offsetLeft-cs[0].offsetLeft;}
+  function go(i){s.scrollTo({left:x(cs[i]),behavior:calm?'auto':'smooth'});}
   var bs=cs.map(function(c,i){var b=document.createElement('button');b.type='button';
     b.setAttribute('aria-label',c.querySelector('h3').textContent);
-    b.addEventListener('click',function(){s.scrollTo({left:x(c),behavior:calm?'auto':'smooth'});});d.appendChild(b);return b;});
-  s.after(d);
+    b.addEventListener('click',function(){go(i);});d.appendChild(b);return b;});
+  var ar=[-1,1].map(function(v){var b=document.createElement('button');b.type='button';
+    b.className='k-arrow '+(v<0?'prev':'next');b.setAttribute('aria-label',T[v<0?1:2]);
+    b.innerHTML='<i class="fa-solid fa-chevron-'+(v<0?'left':'right')+'" aria-hidden="true"></i>';
+    b.addEventListener('click',function(){go(Math.max(0,Math.min(cs.length-1,k+v)));});w.appendChild(b);return b;});
   function mark(){
-    var end=s.scrollLeft>=s.scrollWidth-s.clientWidth-4,k=0;
+    var end=s.scrollLeft>0&&s.scrollLeft>=s.scrollWidth-s.clientWidth-4;k=0;
     cs.forEach(function(c,i){if(Math.abs(x(c)-s.scrollLeft)<Math.abs(x(cs[k])-s.scrollLeft))k=i;});
-    if(end&&s.scrollLeft>0)k=cs.length-1;
+    if(end)k=cs.length-1;
     bs.forEach(function(b,i){if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+    ar[0].disabled=k===0;ar[1].disabled=k===cs.length-1;
+  }
+  function fit(){
+    s.tabIndex=s.scrollWidth>s.clientWidth+4?0:-1;
+    var ph=cs[0].querySelector('.k-phone');
+    w.style.setProperty('--arrow-y',(ph.getBoundingClientRect().top-w.getBoundingClientRect().top+ph.offsetHeight/2)+'px');
+    mark();
   }
   s.addEventListener('scroll',function(){requestAnimationFrame(mark);},{passive:true});
-  function fit(){s.tabIndex=s.scrollWidth>s.clientWidth+4?0:-1;mark();}
-  addEventListener('resize',fit);fit();
+  addEventListener('resize',fit);addEventListener('load',fit);fit();
 });
 </script>
 </body>
