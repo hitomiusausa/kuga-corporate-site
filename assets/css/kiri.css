@@ -192,7 +192,7 @@ html[lang="en"] .k-lead h3{font-family:var(--serif);letter-spacing:.01em}
 .k-hum{margin-top:30px;max-width:1180px;display:grid;gap:8px}
 .k-hum p{font-size:13px;margin:0;color:var(--k-lilac);display:flex;align-items:center;gap:8px}
 .k-hum p i{color:var(--k-gold)}
-@media (min-width:761px){.k-hum{grid-template-columns:auto repeat(3,auto);justify-content:start;align-items:center;gap:14px}}
+@media (min-width:1001px){.k-hum{grid-template-columns:auto repeat(3,auto);justify-content:start;align-items:center;gap:14px}}
 .k-hum button{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--k-line-strong);background:rgba(23,21,34,.35);color:var(--k-text);font:inherit;font-size:13px;text-align:left;cursor:pointer}
 .k-hum button:hover,.k-hum button.on{border-color:var(--k-gold);color:var(--k-gold)}
 .k-hum button:focus-visible{outline:2px solid var(--k-gold);outline-offset:2px}
@@ -391,3 +391,14 @@ html.k-viewing,html.k-viewing body{overflow:hidden}
 .k-view-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px}
 .k-view-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(92vw,440px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .k-view-bar p{flex:1;text-align:center;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:99px;background:rgba(23,21,34,.92)}
+/* ---------- 並ぶボタンは同じ横幅に／試し聴きの左右の余白 ---------- */
+.kiri-page .k-cta{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:fit-content}
+.kiri-page .k-cta>*{justify-content:center;text-align:center}
+.kiri-page .k-close .k-cta{margin-left:auto;margin-right:auto}
+.kiri-page .k-hum button{padding:8px 22px 8px 20px;gap:12px}
+@media (max-width:760px){
+  .kiri-page .k-cta{width:100%}
+  .kiri-page .k-hum button{padding:8px 24px;gap:14px}
+}
+@media (max-width:640px){.kiri-page .k-close .k-cta{grid-auto-flow:row}}
+@media (max-width:360px){.kiri-page .k-cta>*{padding-left:4px;padding-right:4px;gap:5px;font-size:11.5px}}
