@@ -101,7 +101,7 @@ html[lang="en"] .k-voice{font-family:var(--serif);font-style:italic;letter-spaci
 
 /* 01 Kiri */
 .k-meet{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7vw;align-items:center;max-width:1180px}
-.k-mark{position:relative;width:min(320px,70vw);aspect-ratio:1;margin:0 auto}
+.k-mark{position:relative;width:min(240px,60vw);aspect-ratio:1;margin:0 auto}
 .k-mark::before{
   content:"";position:absolute;inset:-18%;border-radius:50%;
   background:radial-gradient(circle,rgba(230,222,240,.18),rgba(199,184,220,.06) 45%,transparent 70%);
@@ -402,3 +402,26 @@ html.k-viewing,html.k-viewing body{overflow:hidden}
 }
 @media (max-width:640px){.kiri-page .k-close .k-cta{grid-auto-flow:row}}
 @media (max-width:360px){.kiri-page .k-cta>*{padding-left:4px;padding-right:4px;gap:5px;font-size:11.5px}}
+
+/* note の連載への入口 */
+.k-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:7vh;padding:22px;border:1px solid var(--k-line);border-radius:18px;background:var(--k-glass);color:inherit;text-decoration:none;max-width:1180px}
+.k-story img{width:100%;height:auto;border-radius:12px;display:block}
+.k-story-txt{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.k-story .lbl{font-size:11px;letter-spacing:.24em;color:var(--k-gold)}
+.k-story .k-p{display:block}
+.k-story:hover .k-btn{background:rgba(255,255,255,.08)}
+/* よくある質問 */
+.k-faq{max-width:900px;display:flex;flex-direction:column;gap:10px}
+.k-faq details{overflow:hidden;border:1px solid var(--k-line);border-radius:14px;background:var(--k-glass)}
+.k-faq summary{cursor:pointer;list-style:none;padding:18px 48px 18px 22px;position:relative;font-size:15.5px;letter-spacing:.06em;line-height:1.7}
+.k-faq summary::-webkit-details-marker{display:none}
+.k-faq summary::after{content:"";position:absolute;right:22px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--k-gold);border-bottom:1.5px solid var(--k-gold);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.k-faq details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.k-faq details p{padding:0 22px 20px;color:var(--k-lilac-ink);font-size:13.5px;line-height:2;letter-spacing:.04em}
+.k-faq-more{margin-top:10px;color:var(--k-lilac-ink);font-size:13px}
+.k-faq details p a,.k-faq-more a{color:var(--k-gold);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){
+  .k-story{grid-template-columns:1fr;gap:18px;padding:16px}
+  .k-faq summary{font-size:14.5px;padding:16px 44px 16px 16px}
+  .k-faq details p{padding:0 16px 16px}
+}
