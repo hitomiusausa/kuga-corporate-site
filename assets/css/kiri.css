@@ -401,6 +401,11 @@ html.k-viewing,html.k-viewing body{overflow:hidden}
   .kiri-page .k-hum button{padding:8px 24px;gap:14px}
 }
 @media (max-width:640px){.kiri-page .k-close .k-cta{grid-auto-flow:row}}
+/* 上のボタンに「noteでKiriの物語を読む」（12-15）。PC は 3 つ同じ幅、スマホ・タブレットは上の 2 つを並べて、物語は下の段に横いっぱい */
+@media (max-width:760px){
+  .kiri-page .k-hero .k-cta{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kiri-page .k-hero .k-btn-story{grid-column:1/-1}
+}
 @media (max-width:360px){.kiri-page .k-cta>*{padding-left:4px;padding-right:4px;gap:5px;font-size:11.5px}}
 
 /* note の連載への入口 */
