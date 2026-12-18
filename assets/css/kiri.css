@@ -430,3 +430,7 @@ html.k-viewing,html.k-viewing body{overflow:hidden}
   .k-faq summary{font-size:14.5px;padding:16px 44px 16px 16px}
   .k-faq details p{padding:0 16px 16px}
 }
+
+/* App Store 公開後（2026-12-18）：金色のバッジをそのままリンクに */
+a.k-store{transition:background .4s var(--ease),border-color .4s var(--ease),color .4s var(--ease)}
+a.k-store:hover{background:rgba(232,201,142,.18);border-color:var(--k-gold);color:#fff3d6}
