@@ -33,7 +33,7 @@ https://kuga-entry-check-api.hitomiusausa.workers.dev
 
 api/wrangler.jsoncを正本とし、APIは別途デプロイする。mainへのpushだけではAPIは更新されない。
 
-データベース：D1 kuga-entry-check-metrics。保存するのはUTC日付、操作名、入口の区分、合計件数だけ。入力URL・取得HTML・診断結果・利用者ID・IPアドレスはアプリのDBに保存しない。Workers Observabilityは無効。Cloudflareによる通常の通信・セキュリティ処理は別にあり得る。IPはCloudflareの回数制限で一時利用する。結果共有はコピーや保存ファイルを使い、サーバーに公開レポートを作らない。
+データベース：D1 kuga-entry-check-metrics。保存するのはUTC日付、操作名、入口の区分、合計件数だけ。入力URL・取得HTML・診断結果・利用者ID・IPアドレスはアプリのDBに保存しない。Workers Observabilityは無効。会社サイトに既存のCloudflare Web Analyticsの自動挿入があるためCSPでそのスクリプトと通信を許可する。Cloudflareによる通常の通信・セキュリティ処理も別にあり得る。IPはCloudflareの回数制限で一時利用する。結果共有はコピーや保存ファイルを使い、サーバーに公開レポートを作らない。
 
 URLの点検はHTTPSだけ、認証情報・IPリテラル・内部ホスト名・クエリ・フラグメント・非標準ポートを拒否。A/AAAAの解決結果をpublic unicastに限定し、転送ごとに再確認。外部ページには利用者のCookieや認証情報を転送しない。Cloudflareエッジのfetchを使用し、ローカルネットワークには配置しない。最大4回のページ取得、18秒、1.5MBの上限。1 IPあたり約5回/分、全体約60回/分・Cloudflare拠点ごとの近似制限。CORSは利用者認証ではなく、APIは公開エンドポイント。
 
