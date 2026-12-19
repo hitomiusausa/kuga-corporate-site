@@ -1,0 +1,1 @@
+{"name":"kuga-visit-card-api","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js","deploy":"wrangler deploy","dev":"wrangler dev --port 8792"},"devDependencies":{"esbuild":"0.28.2","jsqr":"1.4.0","miniflare":"5.20261216.0","wrangler":"4.176.0"},"dependencies":{"qrcode":"1.5.4"}}

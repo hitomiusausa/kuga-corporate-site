@@ -84,7 +84,7 @@ $('audit-form').addEventListener('submit',async event=>{
     if(!Array.isArray(data.checks) || data.checks.length!==14)throw new Error('確認メモを受け取れませんでした。少し時間をおいて、もう一度お試しください。');
     render(data);
     $('progress').textContent='チェックが完了しました。';
-  } catch(err){$('error').textContent=err.name==='TimeoutError'?'時間内に読み取れませんでした。別のページか、時間をおいてお試しください。':err.message || '通信できませんでした。接続を確認してください。';$('error').hidden=false;$('progress').textContent='';}
+  } catch(err){$('error').textContent=err.name==='TimeoutError'?'時間内に読み取れませんでした。別のページか、時間をおいてお試しください。':err instanceof TypeError?'通信できませんでした。接続を確認して、もう一度お試しください。':err.message || '通信できませんでした。接続を確認してください。';$('error').hidden=false;$('progress').textContent='';}
   finally{$('audit-submit').disabled=false;$('audit-form').removeAttribute('aria-busy');}
 });
 

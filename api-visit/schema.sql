@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS cards (
+ id TEXT PRIMARY KEY,
+ token_hash TEXT NOT NULL,
+ data TEXT NOT NULL,
+ version INTEGER NOT NULL DEFAULT 1,
+ created_at TEXT NOT NULL,
+ updated_at TEXT NOT NULL
+);

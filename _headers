@@ -6,3 +6,11 @@
   X-Frame-Options: SAMEORIGIN
 /check/widget/*
   X-Robots-Tag: noindex
+
+/visit-card/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://kuga-visit-card-api.hitomiusausa.workers.dev https://cloudflareinsights.com; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'self'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+/visit-card/card/*
+  X-Robots-Tag: noindex, nofollow
