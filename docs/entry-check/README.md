@@ -79,3 +79,9 @@ APIテスト8件：公開URL、IP分類、内部DNS拒否、危険な転送拒�
 - https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
 - https://github.com/whitequark/ipaddr.js （MIT）
 - https://github.com/fb55/entities （BSD-2-Clause）
+
+## 公開時の記録
+
+初回実装：3dc911a。Worker version：5f214cf2-ec45-48b4-860b-d18320903738。Pagesの旧build_configはbuild-config-before.jsonに保存。2026-12-19、API認証の更新タイミングでビルド設定の保存より先にmainの初回公開が走ったため、CLIの現行認証を再取得し、公開物をdist/に限定する設定を保存した。後続のmain更新でビルド適用を確認する。
+
+公開前の非testイベント：directのvisit=2、audit_success=1は開発中の自己確認。実際の新規利用・獲得の証拠として数えない。
