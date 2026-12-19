@@ -33,3 +33,7 @@
 - [プレスキット（取材の方へ）](https://kugainc.com/press-kit): 会社紹介文、ロゴ・画像素材、各サービスの説明。
 - [プレスリリース](https://kugainc.com/press)
 - [English site](https://kugainc.com/en/)
+
+## 無料のWebサイト点検
+
+- [Web集客 入口チェック](https://kugainc.com/check/): 自分が管理する公開WebページのURLから、問い合わせリンク・料金の手がかり・HTML設定など14項目を無料で確認。根拠と改善案を表示し、メモ保存・印刷に対応。順位・集客効果の判定ではありません。URLとHTMLは点検サーバーで処理し、アプリのデータベースには保存しません。生成AIでの採点は行いません。

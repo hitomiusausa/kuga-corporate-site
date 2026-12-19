@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-19T09:30:13.625Z",
+  "url": "https://sample.invalid/（実在しない見本）",
+  "title": "こもれびピアノ教室（架空の見本）",
+  "bytes": 8200,
+  "checks": [
+    {
+      "id": "contact",
+      "title": "問い合わせへのリンク",
+      "status": "found",
+      "evidence": "/contact",
+      "action": "電話・予約・問い合わせボタンを分かりやすい名前で置き、スマホで実際に送信・発信できるか確かめましょう。",
+      "group": "相談のしやすさ",
+      "priority": 1
+    },
+    {
+      "id": "price",
+      "title": "料金・費用の手がかり",
+      "status": "review",
+      "evidence": "取得HTMLの文章に料金・費用の手がかりを確認できませんでした。",
+      "action": "目安の料金、含まれるもの、追加料金の条件を一緒に記載しましょう。別ページにある場合は、そのページを確認してください。",
+      "group": "相談のしやすさ",
+      "priority": 1
+    },
+    {
+      "id": "area",
+      "title": "場所・対応範囲の手がかり",
+      "status": "found",
+      "evidence": "子さまと保護者のための個人レッスン。アクセス 愛知県日進市。",
+      "action": "対象地域、最寄り駅、オンライン対応など、お客様が利用できるか判断できる情報を記載しましょう。",
+      "group": "相談のしやすさ",
+      "priority": 1
+    },
+    {
+      "id": "title",
+      "title": "ページのタイトル",
+      "status": "found",
+      "evidence": "こもれびピアノ教室（架空の見本）",
+      "action": "事業名に加え「誰に、何を提供するか」が伝わるタイトルに整えましょう。文字数だけで良し悪しは決まりません。",
+      "group": "検索・紹介での伝わり方",
+      "priority": 2
+    },
+    {
+      "id": "description",
+      "title": "検索向けの説明文",
+      "status": "found",
+      "evidence": "初めてのピアノを、ひとりひとりのペースで。",
+      "action": "このページで解決できることと対象のお客様を、自然な短い文章で説明しましょう。検索結果での表示は検索エンジンが決めます。",
+      "group": "検索・紹介での伝わり方",
+      "priority": 2
+    },
+    {
+      "id": "heading",
+      "title": "主な見出し",
+      "status": "found",
+      "evidence": "h1を1件確認：はじめての音を、いっしょに。",
+      "action": "ページの中心となる内容を、具体的な言葉の見出しで伝えましょう。見出しの数だけで検索順位は決まりません。",
+      "group": "検索・紹介での伝わり方",
+      "priority": 2
+    },
+    {
+      "id": "index",
+      "title": "検索の非表示指定",
+      "status": "found",
+      "evidence": "取得HTMLとHTTPヘッダーにnoindex / noneを確認しませんでした。",
+      "action": "公開ページを検索に出したい場合は、意図せずnoindexになっていないか確認しましょう。robots.txt・登録状況・検索順位はこのチェックの対象外です。",
+      "group": "検索・紹介での伝わり方",
+      "priority": 1
+    },
+    {
+      "id": "viewport",
+      "title": "スマホ向けの表示設定",
+      "status": "found",
+      "evidence": "width=device-width, initial-scale=1",
+      "action": "viewport設定を確認し、スマホ実機で文字の大きさ・横スクロール・ボタンの押しやすさも確認しましょう。",
+      "group": "使いやすさ",
+      "priority": 2
+    },
+    {
+      "id": "alt",
+      "title": "画像の代替テキストの属性",
+      "status": "review",
+      "evidence": "画像2件のうち、alt属性のない画像1件。空のalt属性は不足に数えていません。",
+      "action": "内容を伝える画像には説明を、装飾画像には空のaltを設定します。説明文の適切さは人が確認してください。",
+      "group": "使いやすさ",
+      "priority": 3
+    },
+    {
+      "id": "language",
+      "title": "ページの言語設定",
+      "status": "found",
+      "evidence": "html lang=\"ja\"",
+      "action": "日本語ページはjaなど、ページに合う言語を指定しましょう。読み上げや翻訳の助けになります。",
+      "group": "使いやすさ",
+      "priority": 3
+    },
+    {
+      "id": "ogp",
+      "title": "リンク紹介用の設定",
+      "status": "review",
+      "evidence": "og:title あり / og:image 未確認",
+      "action": "紹介リンクに見出しと画像が出るようOGPを設定しましょう。画像の取得可否や各アプリの表示は別途確認が必要です。",
+      "group": "検索・紹介での伝わり方",
+      "priority": 3
+    },
+    {
+      "id": "canonical",
+      "title": "正規URLの指定",
+      "status": "review",
+      "evidence": "canonicalリンクを確認できませんでした。",
+      "action": "同じ内容を複数URLで公開している場合、正規URLを整理しましょう。指定がないことだけで問題とは限りません。",
+      "group": "検索・紹介での伝わり方",
+      "priority": 3
+    },
+    {
+      "id": "schema",
+      "title": "構造化データの手がかり",
+      "status": "review",
+      "evidence": "JSONとして読み取れるJSON-LDを確認できませんでした。",
+      "action": "必要な場合は実際の事業情報と一致する構造化データを設定します。検索向け仕様への適合・表示保証の検証は行っていません。",
+      "group": "検索・紹介での伝わり方",
+      "priority": 3
+    },
+    {
+      "id": "translation",
+      "title": "別言語ページの案内",
+      "status": "review",
+      "evidence": "別言語ページを示すhreflangを確認できませんでした。",
+      "action": "外国語のお客様を受け入れる場合だけ検討しましょう。必要な言語・料金・問い合わせ対応を先に決めることが大切です。",
+      "group": "必要に応じて",
+      "priority": 3
+    }
+  ],
+  "limits": "入力された1ページの取得HTMLだけを確認しています。JavaScript実行後の内容、別ページ、検索順位、アクセス数、表示速度、売上、フォームの送信可否は確認していません。「要確認」は不備の断定ではありません。"
+}

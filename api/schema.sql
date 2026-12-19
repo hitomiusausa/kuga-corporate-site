@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS metrics (
+ day TEXT NOT NULL,
+ event TEXT NOT NULL,
+ source TEXT NOT NULL,
+ total INTEGER NOT NULL DEFAULT 0,
+ PRIMARY KEY(day, event, source)
+);

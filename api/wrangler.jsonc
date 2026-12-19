@@ -1,0 +1,45 @@
+{
+  "name": "kuga-entry-check-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "observability": {
+    "enabled": false
+  },
+  "limits": {
+    "cpu_ms": 50
+  },
+  "ratelimits": [
+    {
+      "name": "AUDIT_LIMIT",
+      "namespace_id": "26121901",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "name": "EVENT_LIMIT",
+      "namespace_id": "26121902",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    },
+    {
+      "name": "GLOBAL_LIMIT",
+      "namespace_id": "26121903",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "METRICS",
+      "database_name": "kuga-entry-check-metrics",
+      "database_id": "e1cbc32b-d51c-45de-be4a-b60d82e7c447"
+    }
+  ]
+}

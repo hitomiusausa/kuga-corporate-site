@@ -1,0 +1,1 @@
+{"name":"kuga-entry-check-api","private":true,"type":"module","scripts":{"dev":"wrangler dev --port 8790","deploy":"wrangler deploy","test":"node --test test/*.test.js"},"devDependencies":{"esbuild":"0.28.2","miniflare":"5.20261216.0","wrangler":"4.176.0"},"dependencies":{"entities":"9.0.0","ipaddr.js":"2.5.0"}}
