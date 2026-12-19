@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>実績レター｜くうがの事業案ノート</title><link rel="stylesheet" href="style.css"><script src="app.js" type="module"></script></head>
+<body>
+<a href="#main" class="skip">本文へ</a>
+<header><a href="../DECISION.md">くうがの事業案ノート</a><span>ひちゃん用・公開前の試作</span></header>
+<main id="main">
+<div class="intro"><p class="hand">実績レター <small>仮称</small></p><h1><span class="phrase">お客様の話を、</span><br><span class="phrase">次の商談で</span><span class="phrase">使える事例に。</span></h1><p>Web制作会社のための、質問回収・原稿確認・掲載承認のワークスペース。</p><p class="quiet">事業候補の操作見本です。販売・AI接続・外部への送信は始めていません。</p></div>
+<nav aria-label="試作の見方"><a href="#business">事業のしくみ</a><a href="#demo">操作する</a><a href="#economics">採算を見る</a></nav>
+<section id="business" aria-labelledby="business-title">
+<h2 id="business-title"><span class="phrase">誰が、</span><span class="phrase">何にお金を払う？</span></h2>
+<div class="business-grid"><div><h3>買うのは、Web制作会社</h3><p>複数のお客様を支援し、納品後の実績紹介を継続的な仕事にしたい会社。お客様への質問、記事の往復、掲載許可の確認を、案件ごとに進めます。</p><h3>売るのは、事例を仕上げる仕事の流れ</h3><p>顧客の回答を原稿にまとめ、元の発言と照らし合わせ、相手が確認した版をWebや営業資料に出力する。文章生成だけで十分なら、買ってもらう理由はありません。</p></div>
+<aside class="offer"><p class="quiet">有料検証の提示案</p><p class="price">55,000<small>円／30日・税込</small></p><p>1社・3案件まで。必要な機能・契約を整えてから提供します。</p><hr><p>継続ソフトの価格仮説<br><strong>月額19,800円（税込）</strong></p><p class="quiet">価格は未検証。購入・課金はできません。</p></aside></div>
+<div class="note"><h3>フォロワー数に頼らない売り方</h3><p>事例制作を扱う制作会社に、操作見本と価格を提示する。1社の先に複数の顧客がいる販売経路を試します。開拓の時間は必要で、今ここに見込み客がいるわけではありません。</p><p>最初の目標は、実演5件と有料検証3社。買われなければ、その理由を先に調べます。</p></div>
+<details><summary>海外の先行例と国内の競合</summary><p><a href="https://senja.io/pricing" target="_blank" rel="noopener noreferrer">Senja</a>は月額29・59米ドルの有料プランで、顧客の声の回収・事例作成・掲載を提供。国内には<a href="https://getkoe.jp/" target="_blank" rel="noopener noreferrer">Koe</a>等の収集ツールと、<a href="https://casefactory.jp/" target="_blank" rel="noopener noreferrer">CaseFactory</a>等の制作代行があります。</p><p>「日本に競合がない」とは言えません。制作会社が複数顧客の原稿確認・掲載承認を進める用途に、支払うほどの余白があるかを検証します。海外の利益・国内の支払意思は未確認です。</p><a href="../DECISION.md">比較・出典・止める条件を読む</a></details>
+</section>
+<section id="demo" aria-labelledby="demo-title"><h2 id="demo-title"><span class="phrase">質問から、</span><span class="phrase">確認する原稿まで。</span></h2><p>架空の回答で仕事の流れを体験できます。実名・個人情報・未公開案件は入力しないでください。</p><p class="note small">この試作の原稿は、入力した回答をそのまま引用するテンプレートです。AI生成は未接続。確認操作も見本で、本人の掲載承認を取得・証明する機能はありません。</p>
+<div class="toolbar"><button id="sample" type="button">架空の回答を入れる</button><button id="save" class="secondary" type="button">案件JSONを保存</button><label class="file-button">保存した案件を開く<input id="restore" type="file" accept="application/json,.json"></label></div>
+<p class="quiet small">入力はこの画面の中だけで扱います。自動保存はありません。JSONには回答・原稿が含まれます。</p>
+<div class="workbench"><form id="interview"><h3>お客様への質問</h3><p class="quiet small">分からない項目は空欄に。よい評価をお願いする質問にはしません。</p>
+<label for="service">提供したサービス名</label><input id="service" name="service" maxlength="100" placeholder="例：ホームページのリニューアル">
+<label for="customer">取材先の表示名（架空名）</label><input id="customer" name="customer" maxlength="100" placeholder="例：こもれび工房">
+<label for="before">以前、何に困っていましたか？</label><textarea id="before" name="before" maxlength="2000" rows="3"></textarea>
+<label for="reason">依頼する決め手は何でしたか？</label><textarea id="reason" name="reason" maxlength="2000" rows="3"></textarea>
+<label for="work">一緒に、何をしましたか？</label><textarea id="work" name="work" maxlength="2000" rows="3"></textarea>
+<label for="after">変わったこと・変わらないことは？</label><textarea id="after" name="after" maxlength="2000" rows="3"></textarea>
+<label for="evidence">数字を使う場合の、数字と確認元</label><textarea id="evidence" name="evidence" maxlength="2000" rows="2" placeholder="分からなければ空欄。数字は補いません。"></textarea>
+<button type="submit">回答から原稿を組み立てる</button></form>
+<div class="manuscript"><h3>原稿と、掲載前の確認</h3><p id="revision" class="status">原稿はまだありません</p><label for="draft">原稿を編集する</label><textarea id="draft" maxlength="18000" rows="19" placeholder="左の質問に回答すると、ここに原稿が入ります。"></textarea>
+<details><summary>回答の原文を見る</summary><dl id="sources"><dt>未入力</dt><dd>先に質問へ回答してください。</dd></dl></details>
+<fieldset><legend>確認操作の見本</legend><label class="check"><input type="checkbox" id="facts">原文・数字と照合した想定にする</label><label class="check"><input type="checkbox" id="permission">取材先がこの版を確認した想定にする</label><p class="quiet small">実際の確認や許諾の記録ではありません。原稿か回答を変えると、この操作はやり直しになります。</p><button id="review" type="button" class="secondary">この版の確認を試す</button></fieldset>
+<div class="toolbar"><button id="markdown" type="button" disabled>原稿を保存</button><button id="html" type="button" class="secondary" disabled>HTMLを保存</button></div><p class="quiet small">出力にも「架空の操作見本」と表示します。公開はされません。</p></div></div><p id="message" role="status" aria-live="polite"></p>
+</section>
+<section id="economics" aria-labelledby="economics-title"><h2 id="economics-title"><span class="phrase">売上と、</span><span class="phrase">手元に残るお金を</span><span class="phrase">分ける。</span></h2><p>数字を変えて試算できます。すべて仮定です。販売・支援・開発に使う、ひちゃんの時間も費用に入れます。</p>
+<form id="cost-form" class="cost-grid">
+<label>契約社数<input type="number" id="accounts" min="0" max="10000" step="1" value="50"></label>
+<label>月額料金（税込・円）<input type="number" id="price" min="0" max="1000000" step="100" value="19800"></label>
+<label>AI等の変動費（円／社・月）<input type="number" id="variable" min="0" max="100000" step="100" value="2000"></label>
+<label>支援時間（時間／社・月）<input type="number" id="support" min="0" max="100" step="0.1" value="0.5"></label>
+<label>販売・開発・保守（時間／月）<input type="number" id="hours" min="0" max="1000" step="1" value="60"></label>
+<label>自分の時間単価（円）<input type="number" id="hourly" min="0" max="100000" step="100" value="5000"></label>
+<label>決済費・返金引当（売上の％）<input type="number" id="fees" min="0" max="100" step="0.1" value="5"></label>
+<label>その他固定費（円／月）<input type="number" id="fixed" min="0" max="10000000" step="1000" value="30000"></label>
+</form><div id="totals" class="totals" role="status" aria-live="polite"></div><p class="quiet small">消費税10％で税抜換算。費用は税抜の仮置き。法人税等は控除前。解約・獲得単価・初期開発投資の回収は別途検証が必要です。契約社数は見通しではありません。</p>
+</section>
+<section class="next"><h2>先に確かめること</h2><p>「実績を記事にしたい」と言うだけでなく、この流れに実際にお金を払い、相手から回答を回収し、次の案件でも使うか。</p><p>実在の3社による有料利用と再利用が見えるまでは、大きな売上計画も、成功した事業という評価も置きません。</p><a href="../DECISION.md">事業設計と未実装の範囲を読む</a></section>
+</main><footer>くうが株式会社の事業検討用／公開前の操作見本・<time class="phrase" datetime="2026-12-19">2026年12月19日</time></footer>
+</body></html>
