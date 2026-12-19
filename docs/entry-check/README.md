@@ -26,7 +26,7 @@
 
 ## システムとデータ
 
-フロント：このリポジトリのcheck/。Cloudflare Pages kuga-corporate-site。GitHub mainが本番。tools/build-public.pyで既存の公開静的ファイルとcheck/だけをdist/へコピーする。APIソース、テスト、運用文書は公開しない。
+フロント：このリポジトリのcheck/。Cloudflare Pages kuga-corporate-site。GitHub mainが本番。tools/build-public.pyで既存の公開静的ファイルとcheck/だけをdist/へコピーする。APIソース、テスト、運用文書は公開成果物に含めない。
 
 API：Cloudflare Worker kuga-entry-check-api。
 https://kuga-entry-check-api.hitomiusausa.workers.dev
@@ -82,6 +82,19 @@ APIテスト8件：公開URL、IP分類、内部DNS拒否、危険な転送拒�
 
 ## 公開時の記録
 
-初回実装：3dc911a。Worker version：5f214cf2-ec45-48b4-860b-d18320903738。Pagesの旧build_configはbuild-config-before.jsonに保存。2026-12-19、API認証の更新タイミングでビルド設定の保存より先にmainの初回公開が走ったため、CLIの現行認証を再取得し、公開物をdist/に限定する設定を保存した。後続のmain更新でビルド適用を確認する。
+初回実装：3dc911a。Worker version：5f214cf2-ec45-48b4-860b-d18320903738。Pagesの旧build_configはbuild-config-before.jsonに保存。2026-12-19、API認証の更新タイミングでビルド設定の保存より先にmainの初回公開が走ったため、CLIの現行認証を再取得し、公開物をdist/に限定する設定を保存した。後続のmain更新でビルド設定の適用、運用文書の404、公開用の97ファイルを確認した。初回のroot配信で参照された非秘密のAPIソースは一部CDNキャッシュに残り、クエリ付きの新規取得では404。限定URLのパージはOAuthの権限不足で実行できなかった。現行成果物には含まれず、APIソース自体は公開GitHubにも収録される内容である。
 
 公開前の非testイベント：directのvisit=2、audit_success=1は開発中の自己確認。実際の新規利用・獲得の証拠として数えない。
+
+
+## 本番での受け入れ確認（2026-12-19 18:41〜18:44 JST）
+
+- 通常URL https://kugainc.com/check/ が200。canonicalとOGP、最新版CSP、サイトマップ4 URLを取得して確認。プレビュー用noindexは本番のメインページにはない。埋め込みフォームだけはnoindex。
+- くうが・うさみみWebデザインの公開サイトを実APIで点検し、14項目が表示された。320/393/768/1280pxで結果画面の横はみ出しなし。
+- テキストファイルを実際にダウンロード。PDFはA4・3ページを生成し、テキスト抽出で点検本文を確認。保存先はoutput/playwright/live-report*。
+- 外国語案内の希望からnetdelinkを選んだ相談フォームに、結果と用件が引き継がれた。準備メモからはwebの用件を選択して引き継がれた。
+- 埋め込みコードをクリップボードへコピーできた。実際のウィジェットの送信から別タブが開き、対象URLの入力値とsrc=widgetが引き継がれること、許可チェックと点検は自動実行されないことを確認。
+- ガイド3本を通常URL・320pxで確認。点検、準備メモ、相談引き継ぎ、ウィジェットの本番フローでJavaScriptのページエラーなし。既存Cloudflare計測のCSP違反は許可ドメイン追加後に解消を確認。
+- 内部IP URLは本番APIでも400。APIテスト8件は全件成功。
+- 本物の問い合わせメール送信、受信箱への到着、物理端末での操作、検索への登録・流入・問い合わせ獲得は未確認。運営者への連絡を勝手に増やさないため、送信の成功表示はローカルでFormspreeをモックして確認した。
+- consult_clickは相談フォームと関連サービスへのリンクのクリック合計。contact_open/successと分けて読む。初期のwidget・directの操作も自己確認があるため、公開直後の数字は実利用として扱わない。
