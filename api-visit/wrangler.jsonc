@@ -2,7 +2,7 @@
   "name": "kuga-visit-card-api",
   "main": "src/index.js",
   "compatibility_date": "2026-12-19",
-  "workers_dev": true,
+  "workers_dev": false,
   "observability": {
     "enabled": false
   },
@@ -41,5 +41,6 @@
       "database_name": "kuga-visit-cards",
       "database_id": "8c287390-a521-4c23-b2db-e8232cb9c336"
     }
-  ]
+  ],
+  "preview_urls": false
 }

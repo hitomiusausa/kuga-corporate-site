@@ -2,7 +2,7 @@
   "name": "kuga-entry-check-api",
   "main": "src/index.js",
   "compatibility_date": "2026-12-19",
-  "workers_dev": true,
+  "workers_dev": false,
   "observability": {
     "enabled": false
   },
@@ -41,5 +41,6 @@
       "database_name": "kuga-entry-check-metrics",
       "database_id": "e1cbc32b-d51c-45de-be4a-b60d82e7c447"
     }
-  ]
+  ],
+  "preview_urls": false
 }
