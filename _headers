@@ -1,5 +1,5 @@
 /check/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://kuga-entry-check-api.hitomiusausa.workers.dev https://cloudflareinsights.com; img-src 'self' data:; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://kugainc.com
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://kuga-entry-check-api.hitomiusausa.workers.dev https://cloudflareinsights.com; img-src 'self' data:; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self' https://kugainc.com
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
 /check/
