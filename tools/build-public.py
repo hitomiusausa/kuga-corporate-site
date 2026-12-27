@@ -11,7 +11,7 @@ out.mkdir()
 for path in root.iterdir():
     if path.is_file() and (path.suffix in {'.html', '.png', '.ico', '.xml', '.txt'} or path.name in {'_headers', '_redirects'}):
         shutil.copy2(path, out / path.name)
-for directory in ['assets', 'en', 'press']:
+for directory in ['assets', 'en', 'press', 'dekirusa']:
     shutil.copytree(root / directory, out / directory)
 # Enforce the temporary closure even when a previous asset is cached at its URL.
 shutil.copy2(root / 'tools' / 'paused-routes-worker.js', out / '_worker.js')
