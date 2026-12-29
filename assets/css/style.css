@@ -452,7 +452,7 @@ html[lang="en"] .press-item h3{letter-spacing:.01em}
   border:1px solid rgba(226,132,153,.45);border-radius:99px;padding:3px 13px;
   margin-bottom:26px;
 }
-.work .w-client{font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:400;margin-bottom:8px}
+.work .w-client{font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:400;margin-bottom:8px;flex:none}
 .work h3{
   font-size:clamp(20px,2.4vw,25px);font-weight:400;letter-spacing:.03em;line-height:1.55;
   margin-bottom:14px;
@@ -505,8 +505,9 @@ html[lang="en"] .review blockquote{font-style:italic;line-height:1.7;letter-spac
   border:1px solid var(--line);background:#fff;
   box-shadow:0 6px 18px rgba(69,59,56,.08);
 }
-.app .a-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.app .a-icon img{width:100%;height:100%;object-fit:contain;display:block}
 .app .a-icon.ph{border-radius:16px}
+.app .a-icon.round{border-radius:50%;border:0;background:none}
 .app h3{font-size:20px;font-weight:400;letter-spacing:.03em;line-height:1.4}
 .app .a-cat{font-size:10.5px;letter-spacing:.2em;color:var(--muted);font-weight:400;margin-top:4px}
 .app .a-shot{aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:20px}
@@ -688,3 +689,10 @@ footer .f-brand img{flex-shrink:0}
   footer .f-nav a{padding:10px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ======= 日本語の改行（tools/wrap-phrases.py が <wbr> と .nobr を入れる） ======= */
+.nobr{white-space:nowrap}
+html[lang="ja"] :is(h1,h2,h3,h4,summary,blockquote,.lede,.copy,.sub,.w-client,.lead,.proof,.pk-name,.worries li,.safe li b){
+  word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;
+}
+.pk-dl{white-space:nowrap}
